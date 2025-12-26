@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAPA ENGINEERING RESOURCES</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(17,17,17,0.9);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 60px;
+    z-index:1000;
+    opacity:0;
+    transform: translateY(-20px);
+    animation: fadeDown 1s forwards;
+    animation-delay:0.3s;
+}
+
+.logo img{
+    height:70px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:14px;
+}
+
+nav ul li a:hover{
+    color:#f9b000;
+}
+
+/* SECTION */
+section{
+    padding:120px 60px;
+    min-height:100vh;
+}
+
+/* HOME */
+#home{
+    display:flex;
+    align-items:center;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    opacity:0;
+    animation: fadeInBg 1.2s forwards;
+    animation-delay:0.5s;
+}
+
+#home::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+}
+
+.home-text{
+    position:relative;
+    max-width:600px;
+    z-index:2;
+}
+
+.home-text h1{
+    font-size:60px;
+    line-height:1.2;
+    overflow:hidden;
+}
+
+/* FADE IN EFFECT */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s forwards;
+}
+
+.fade-in:nth-child(1){ animation-delay: 0.8s; }
+.fade-in:nth-child(2){ animation-delay: 1.2s; }
+.fade-in:nth-child(3){ animation-delay: 1.6s; }
+.fade-in:nth-child(4){ animation-delay: 2s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInBg {
+    to {
+        opacity: 1;
+    }
+}
+
+.home-text span.white { color: #ffffff; }
+.home-text span.gold { color: #f9b000; }
+
+.home-text p{
+    margin:20px 0;
+    color:#ddd;
+}
+
+.home-text a{
+    display:inline-block;
+    padding:14px 30px;
+    background:#f9b000;
+    color:#111;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:30px;
+}
+
+/* HOME CHARACTER */
+.home-character{
+    position:absolute;
+    right:60px;
+    bottom:0;
+    max-height:400px;
+    z-index:2;
+}
+
+.home-character img{
+    width:auto;
+    height:100%;
+}
+
+/* GOLD SECTION (About Us & Our Services) */
+.gold-section {
+    background-color: #f9b000;
+    color: #111;
+}
+
+.gold-section .section-title {
+    color: #111;
+}
+
+/* BLACK SECTION (Kenapa Pilih Kami) */
+.black-section {
+    background-color: #111;
+    color: #f9b000;
+}
+
+.section-title{
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+/* ABOUT US IMAGES */
+.about-images{
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.about-images img{
+    width: calc(50% - 10px);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* SERVICES */
+.services-wrapper{
+    position:relative;
+    padding-top:20px;
+}
+
+.services-slider{
+    display:flex;
+    gap:30px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    padding-bottom:30px;
+}
+
+.services-slider::-webkit-scrollbar{
+    height:8px;
+}
+.services-slider::-webkit-scrollbar-thumb{
+    background:#111;
+    border-radius:10px;
+}
+
+/* Kotak servis hitam, teks gold */
+.service-box{
+    width:280px;
+    background:#111; /* hitam */
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    transition: transform 0.3s ease;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.service-box img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+}
+
+.service-box div{
+    padding:12px;
+}
+
+.service-box h3{
+    color:#f9b000; /* gold */
+    margin-bottom:8px;
+    font-size:16px;
+}
+
+.service-box p{
+    font-size:13px;
+    color:#f9b000; /* gold */
+}
+
+.service-box.active{
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(17,17,17,0.5);
+}
+
+/* ARROWS */
+.slider-btn{
+    position:absolute;
+    top:45%;
+    background:#111;
+    border:none;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:22px;
+    font-weight:bold;
+    z-index:10;
+    color:#f9b000;
+}
+
+.slider-btn.left{ left:-20px; }
+.slider-btn.right{ right:-20px; }
+
+/* FOOTER */
+footer{
+    background:#111;
+    padding:60px;
+}
+
+footer img{
+    height:150px;
+}
+
+footer .footer-flex{
+    display:flex;
+    flex-wrap:wrap;
+    gap:80px;
+    margin-top:25px;
+}
+
+footer p{
+    color:#ccc;
+}
+
+footer h3{
+    color:white;
+    margin-bottom:10px;
+}
+
+footer .copyright{
+    margin-top:40px;
+    font-size:14px;
+    color:#777;
+}
+
+/* SOCIAL ICON PREMIUM */
+footer .social {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+footer .social a {
+    width: 58px;
+    height: 58px;
+    background: #f9b000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: 0.35s ease;
+    box-shadow: 0 0 6px rgba(249,176,0,0.3);
+}
+
+footer .social a:hover {
+    transform: scale(1.12) rotate(4deg);
+    box-shadow: 0 0 18px rgba(249,176,0,0.75),
+                0 0 30px rgba(249,176,0,0.4);
+}
+
+footer .social img {
+    width: 65%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Responsive for icons */
+@media(max-width: 500px){
+    footer .social a {
+        width: 50px;
+        height: 50px;
+    }
+    footer .social img {
+        width: 60%;
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{ padding:15px 20px; }
+    .home-text h1{ font-size:36px; }
+    .service-box{ width:200px; }
+    .about-images img{ width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">
+        <img src="papa.png" alt="PAPA ENGINEERING RESOURCES">
+    </div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why-choose-us">Why Choose Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+    <div class="home-text">
+        <h1>
+            <span class="fade-in white">PAPA</span> 
+            <span class="fade-in gold">ENGINEERING</span><br>
+            <span class="fade-in white">RESOURCES</span>
+        </h1>
+        <p class="fade-in" style="animation-delay:1.8s;">Service Maintenance & Renovation</p>
+        <a class="fade-in" style="animation-delay:2.2s;" href="#contact">Contact Us</a>
+    </div>
+
+    <!-- KARAKTER PAPPA -->
+    <div class="home-character fade-in" style="animation-delay:2.5s;">
+        <img src="kartunpapa.png" alt="Karakter Papa">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="gold-section">
+    <h2 class="section-title"><span class="fade-in">About Us</span></h2>
+    
+    <p class="fade-in"> PAPA RESOURCES was established in October 2023 as a fully registered Bumiputera company 
+        under the Registration of Businesses Act 1956 (Reg No: 202103284052 / NS0259862-M),
+        specializing in building maintenance and renovation.
+    <br><br>
+    Operating as Papa Resources Maintenance & Renovation Services, we are experts in delivering 
+    high-quality solutions for both residential and commercial sectors. Backed by extensive industry 
+    experience and a team of skilled professionals, we take pride in providing exceptional service that is reliable, 
+    efficient, and cost-effective. We are committed to completing every project to the highest standards.</p>
+
+    <div class="about-images">
+        <img src="office.jpeg">
+        <img src="office2.jpeg">
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why-choose-us" class="black-section">
+    <h2 class="section-title"><span class="fade-in">Why Choose Us</span></h2>
+    
+    <br> 
+    <h3 class="fade-in">VISSION</h3>
+	<br>
+    <p class="fade-in">To be the leading maintenance and renovation service provider recognized for exceptional craftsmanship, customer-centricity, 
+    and sustainable practices, setting new industry benchmarks as the most trusted and innovative choice.</p>
+    <br>
+    <br>
+    <h3 class="fade-in">MISSION</h3>
+	<br>
+    <p class="fade-in">To provide premier maintenance and renovation solutions that enhance the quality of our clients' living and workspaces. 
+    We are committed to delivering results that exceed expectations and provide long-term value through excellence, innovation, and sustainability.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="gold-section">
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="services-wrapper">
+        <button class="slider-btn left" onclick="slideLeft()">‹</button>
+        <button class="slider-btn right" onclick="slideRight()">›</button>
+
+        <div class="services-slider" id="serviceSlider">
+            <div class="service-box">
+                <img src="homedua.jpeg">
+                <div><h3>Building & Roofing Works</h3></div>
+            </div>
+
+            <div class="service-box">
+                <img src="metalworks.jpeg">
+                <div><h3>Doors, Windows & Metal Works</h3></div>
+            </div>
+
+            <div class="service-box">
+                <img src="eletrik.jpeg">
+                <div><h3>Electrical & Fixtures</h3></div>
+            </div>
+			
+			<div class="service-box">
+                <img src="plumbing.jpeg">
+                <div><h3>Plumbing & Water System</h3></div>
+            </div>
+			
+			<div class="service-box">
+                <img src="custom.jpg">
+                <div><h3>Custom Made</h3></div>
+            </div>
+			
+			<div class="service-box">
+                <img src="gutter.jpg">
+                <div><h3>Gutter Installation</h3></div>
+            </div>
+			
+			
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="fade-in">
+    <img src="papa.png">
+
+    <div class="footer-flex">
+        <!-- SOCIAL MEDIA -->
+        <div class="social fade-in">
+            <a href="https://www.facebook.com/profile.php?id=100093961647037" target="_blank">
+                <img src="fb2.png" alt="Facebook">
+            </a>
+            <a href="https://www.tiktok.com/@papaengineering" target="_blank">
+                <img src="tiktok.png" alt="TikTok">
+            </a>
+        </div>
+
+        <!-- ADDRESS -->
+        <div>
+            <h3 class="fade-in">Selangor</h3>
+            <p class="fade-in">
+                G-G-17 PERKARANGAN KEDAI APARTMENT DAHLIA,<br>
+                JALAN BUNGA RAYA 1, TAMAN BUNGA RAYA,<br>
+                BUKIT BERUNTUNG 48300,<br>
+                RAWANG, SELANGOR.<br><br>
+                <b>CONTACT US:</b> <a href="tel:+60147612949" style="color:#f9b000;">+6014-761 2949</a>
+            </p>
+        </div>
+    </div>
+
+    <p class="copyright">© 2025 PAPA Engineering Resources. All Rights Reserved.</p>
+</footer>
+
+<!-- BACKGROUND SLIDER JS -->
+<script>
+const images = ["logo company.jpg","office.jpeg","homesatu.jpeg"];
+let index = 0;
+const home = document.getElementById("home");
+
+function changeBackground(){
+    home.style.backgroundImage = `url('${images[index]}')`;
+    index = (index + 1) % images.length;
+}
+
+changeBackground();
+setInterval(changeBackground, 5000);
+</script>
+
+<!-- SERVICES SLIDER JS -->
+<script>
+const slider = document.getElementById("serviceSlider");
+const boxes = document.querySelectorAll(".service-box");
+let currentIndex = 0;
+
+function updateActive(){
+    boxes.forEach((b,i)=> b.classList.toggle("active", i===currentIndex));
+}
+
+function slideTo(i){
+    const width = boxes[0].offsetWidth + 30;
+    slider.scrollTo({ left: width * i, behavior:"smooth" });
+    currentIndex = i;
+    updateActive();
+}
+
+function slideLeft(){ if(currentIndex>0) slideTo(currentIndex-1); }
+function slideRight(){ if(currentIndex<boxes.length-1) slideTo(currentIndex+1); }
+
+slideTo(0);
+</script>
+
+</body>
+</html>
